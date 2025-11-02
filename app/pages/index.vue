@@ -4,7 +4,6 @@
 
 <template>
   <div class="container">
-    <TodoList/>
   </div>
 </template>
 
