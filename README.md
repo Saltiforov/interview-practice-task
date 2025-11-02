@@ -73,3 +73,48 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+To do list requirements
+
+
+PMN-1 — Basic TODO List
+
+User Story:
+As a user, I want to view a list of my active tasks and add new ones via an input field, so I can manage what I need to do.
+
+Acceptance Criteria:
+There is an input field for entering a new task title.
+When the user presses Enter or clicks “Add”, the task is immediately added to the TODO list.
+The list of tasks is displayed under the header "TODO list".
+Each task displays:
+•    The title of the task
+If there are no tasks, the message "No todos yet" is displayed instead of the list.
+
+
+
+
+
+
+
+
+
+
+
+
+
