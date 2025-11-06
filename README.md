@@ -1,75 +1,21 @@
-# Nuxt Minimal Starter
+Нужно собрать мини-виджет “Issues Browser”: список задач с фильтрами, 
+пагинацией, кэшем и отменой запросов. Цель — показать зрелую работу с Composition API, реактивностью и архитектурой компонентов.
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Функциональные требования
+1.	Список задач (title, labels[], state: “open” | “closed”, updatedAt).
+2.	Фильтры:
+•	текстовый поиск по title (дебаунс 300ms),
+•	чекбокс “только открытые”,
+•	мультивыбор labels (из доступных меток в данных).
+3.	Пагинация: page (1…N), pageSize=10.
+4.	Загрузка данных: имитируй API с задержкой, с поддержкой отмены предыдущего запроса при изменении фильтров/страницы.
+5.	Кэширование: результаты по ключу (queryKey: {q, onlyOpen, labelsKey, page}) должны доставаться из памяти без повторной “загрузки”.
+6.	Состояния UI: loading, empty, error (с кнопкой retry).
+7.	Адаптив: на ширине <640px карточки по одной колонке, на >=640px — две.
+8.	Производительность: корректные computed, аккуратные watch/watchEffect, без лишних ререндеров.
 
-## Setup
-
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Нефункциональные ожидания
+•	Composition API + <script setup>, разнести логику в composable.
+•	Чистые компоненты: Filters, IssueList, Pagination.
+•	Нейминг и интерфейсы данных — понятные. Типы можно JSDoc или TS (стретч).
+•	Без сторонних стейтовых библиотек.
